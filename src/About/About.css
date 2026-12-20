@@ -1,119 +1,97 @@
 .about-section {
-  width: min(var(--page-width), calc(100% - 64px));
+  padding: 5rem 2rem;
   margin: 0 auto;
-  padding: 104px 0 116px;
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(310px, .7fr);
-  gap: clamp(55px, 9vw, 130px);
-  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  background-color: #f9f9f9;
+  color: #333;
+  line-height: 1.8;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: aboutFadeUp 1s ease-out 0.2s forwards;
 }
-
-.about-copy .section-title { font-size: clamp(42px, 5vw, 58px); }
-
-.about-body {
-  max-width: 650px;
-  margin-top: 24px;
-}
-
-.about-body p {
-  margin-bottom: 15px;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.9;
-}
-
-.about-body p:last-child { margin-bottom: 0; }
-
-.about-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  margin-top: 26px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid #b9c3b7;
-  color: var(--green);
-  font-size: 12px;
+.about-section h1 {
+  font-size: 2.5rem;
   font-weight: 700;
-  text-decoration: none;
-  transition: gap .2s ease;
-}
-
-.about-link:hover { gap: 14px; }
-
-.about-aside {
+  color: #1a1a1a;
+  margin-bottom: 2.5rem;
   position: relative;
-  padding: 27px;
-  border: 1px solid #e4e7de;
-  border-radius: 18px;
-  background: #f0f2eb;
+  display: inline-block;
 }
 
-.about-note {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  padding: 13px 0;
-  border-bottom: 1px solid #dfe4da;
+.about-section h1::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 48px;
+  height: 3px;
+  border-radius: 2px;
+  background: #8000ff;
 }
 
-.about-note:first-child { padding-top: 0; }
-.about-note:nth-child(2) { border-bottom: 0; }
-
-.about-note-icon {
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  flex: 0 0 auto;
-  border-radius: 12px;
-  background: var(--white);
-  color: var(--green);
+.purple-text {
+  color: #8000ff;
+}
+.about-section p {
+  font-size: 1.05rem;
+  margin-bottom: 1.4rem;
+  color: #444;
+  /* max-width: 720px; */
+  opacity: 0;
+  animation: aboutFadeUp 0.7s ease-out forwards;
 }
 
-.about-note > div { display: flex; flex-direction: column; gap: 4px; }
-.about-note strong { color: var(--green); font-size: 12px; }
-.about-note small { color: #7c887e; font-size: 10px; }
+.about-section p:nth-child(2) { animation-delay: 0.35s; }
+.about-section p:nth-child(3) { animation-delay: 0.45s; }
+.about-section p:nth-child(4) { animation-delay: 0.55s; }
+.about-section p:nth-child(5) { animation-delay: 0.65s; }
+.about-section p:nth-child(6) { animation-delay: 0.75s; }
 
-.about-quote {
+.about-section p:last-child {
+  margin-bottom: 0;
+}
+
+
+.about-section p .purple-text {
+  font-weight: 600;
   position: relative;
-  margin-top: 20px;
-  padding: 23px 22px 20px;
-  border-radius: 13px;
-  background: var(--green);
-  color: var(--white);
 }
 
-.about-quote > span {
-  color: #e2ad62;
-  font-family: var(--serif);
-  font-size: 48px;
-  line-height: .8;
+@keyframes aboutFadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.about-quote p {
-  max-width: 270px;
-  margin-top: 5px;
-  font-family: var(--serif);
-  font-size: 23px;
-  line-height: 1.22;
+
+@media screen and (max-width: 768px) {
+  .about-section {
+    padding: 4rem 1.5rem;
+  }
+
+  .about-section h1 {
+    font-size: 2rem;
+  }
+
+  .about-section p {
+    font-size: 1rem;
+    max-width: 100%;
+  }
 }
 
-.about-quote small {
-  display: block;
-  margin-top: 18px;
-  color: rgba(255,255,255,.58);
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: .16em;
-}
+@media screen and (max-width: 480px) {
+  .about-section {
+    padding: 3rem 1rem;
+  }
 
-@media (max-width: 850px) {
-  .about-section { width: min(var(--page-width), calc(100% - 40px)); grid-template-columns: 1fr; gap: 36px; padding: 82px 0; }
-  .about-aside { max-width: 540px; }
-}
+  .about-section h1 {
+    font-size: 1.75rem;
+  }
 
-@media (max-width: 560px) {
-  .about-section { width: calc(100% - 36px); padding: 68px 0; }
-  .about-body p { font-size: 13px; }
-  .about-aside { padding: 20px; }
+  .about-section p {
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
 }

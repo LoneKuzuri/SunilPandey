@@ -1,29 +1,38 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
 import './Footer.css';
+import { FaInstagram, FaLinkedinIn, FaGithub, FaTwitter } from 'react-icons/fa';
 
-const Footer = () => (
-  <footer className="site-footer">
-    <div className="footer-main">
-      <div>
-        <p className="footer-eyebrow">HAVE A GOOD IDEA?</p>
-        <h2>Let's make<br /><em>something meaningful.</em></h2>
+const Footer = () => {
+  return (
+    <footer className="footer">
+      <div className="footer-top">
+        <h2>
+          Interested in working together<span className="purple">?</span>
+        </h2>
+        <div className="footer-buttons">
+          <Link to="/contact" className="primary-button">Get In Touch</Link>
+          
+          <Link to="/projects" className="btn btn-outline"
+          onClick={() => console.log("Browse Projects clicked")}
+          >Browse Projects</Link>
+        </div>
       </div>
-      <Link to="/contact" className="footer-cta">Start a conversation <ArrowUpRight size={18} /></Link>
-    </div>
 
-    <div className="footer-bottom">
-      <Link to="/" className="footer-brand">SP<span>.</span> <small>Sunil Pandey</small></Link>
-      <p>Building thoughtful digital experiences from Nepal.</p>
-      <div className="footer-socials">
-        <a href="https://github.com/LoneKuzuri" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={17} /></a>
-        <a href="https://www.linkedin.com/in/sunil-pandey-242a782a0/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={17} /></a>
-        <a href="mailto:pandeysuneel208@gmail.com" aria-label="Email"><Mail size={17} /></a>
+      <div className="footer-bottom">
+        <div className="social-icons">
+          <a href="https://www.instagram.com/its_me_jhalle?igsh=aDIxbXptN3AwbmNn"><FaInstagram /></a>
+          <a href="https://www.linkedin.com/in/sunil-pandey-242a782a0/"><FaLinkedinIn /></a>
+          <a href="https://github.com/LoneKuzuri"><FaGithub /></a>
+           <a href="https://x.com/kchhakhabar69"><FaTwitter /></a>
+        </div>
+        <p>
+          ©2026 All Rights Reserved. <br />
+          Made with <span className="purple">💜</span> by <strong>Sunil Pandey</strong>
+        </p>
       </div>
-      <span className="footer-copyright">© {new Date().getFullYear()} Sunil Pandey</span>
-    </div>
-  </footer>
-);
+    </footer>
+  );
+};
 
 export default Footer;

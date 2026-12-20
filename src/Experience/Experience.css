@@ -1,167 +1,244 @@
+/* ═══════════════════════════════════════════════
+   Experience Section — Enhanced (original theme kept)
+═══════════════════════════════════════════════ */
+
 .experience-section {
-  padding: 100px max(32px, calc((100% - var(--page-width)) / 2)) 108px;
-  background: #eef1e9;
+  padding: 5rem 2rem;
+  background-color: #f8f9fa;
 }
 
-.experience-heading {
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 2.5rem;
+}
+
+.purple-dot,
+.purple-text {
+  color: #7c3aed;
+}
+
+/* ── Layout ── */
+.experience-container {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 30px;
-  margin-bottom: 40px;
+  gap: 3rem;
+  align-items: flex-start;
 }
 
-.experience-intro {
-  max-width: 330px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-.experience-layout {
-  display: grid;
-  grid-template-columns: 290px minmax(0, 1fr);
-  gap: 40px;
-  align-items: start;
-}
-
+/* ── Company List (sidebar) ── */
 .company-list {
   display: flex;
   flex-direction: column;
-  border-left: 1px solid #d6ded4;
+  gap: 0.25rem;
+  min-width: 180px;
+  border-left: 2px solid #e5e7eb;
+  padding-left: 0;
 }
 
 .company-button {
   position: relative;
   display: flex;
-  flex-direction: column;
-  gap: 7px;
-  padding: 19px 22px;
-  border: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: none;
+  border: none;
   border-left: 2px solid transparent;
-  margin-left: -1px;
-  background: transparent;
-  color: #77837a;
-  cursor: pointer;
+  margin-left: -2px;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #6b7280;
   text-align: left;
-  transition: color .2s ease, background .2s ease, border-color .2s ease;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+  border-radius: 0 6px 6px 0;
 }
 
-.company-button:hover { color: var(--green); background: rgba(255,255,255,.45); }
-.company-button.active { border-left-color: var(--amber); background: rgba(255,255,255,.7); color: var(--green); }
+.company-button:hover {
+  color: #7c3aed;
+  background: rgba(124, 58, 237, 0.05);
+}
 
-.company-button-name { font-size: 14px; font-weight: 700; }
-.company-button-date { color: #879289; font-size: 10px; }
+.company-button.active {
+  color: #7c3aed;
+  border-left-color: #7c3aed;
+  background: rgba(124, 58, 237, 0.06);
+  font-weight: 600;
+}
 
-.company-current-dot {
-  position: absolute;
-  top: 24px;
-  right: 16px;
+.company-button-name {
+  flex: 1;
+}
+
+/* Green dot for current role */
+.company-button-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #5a9c6c;
+  background: #22c55e;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5);
+  animation: dot-pulse 2.5s ease-in-out infinite;
 }
 
-.experience-details {
-  min-height: 315px;
-  padding: clamp(25px, 4vw, 42px);
-  border: 1px solid #e0e5dc;
-  border-radius: 18px;
-  background: var(--white);
-  box-shadow: 0 12px 35px rgba(24, 48, 36, .035);
+@keyframes dot-pulse {
+  0%, 100% { box-shadow: 0 0 0 0   rgba(34, 197, 94, 0.45); }
+  50%       { box-shadow: 0 0 0 5px rgba(34, 197, 94, 0);    }
 }
 
-.experience-detail-top {
+/* ── Details Panel ── */
+.details {
+  flex: 1;
+  opacity: 0;
+  transform: translateX(10px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.details-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Header row: title + badge */
+.details-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 27px;
+  gap: 1rem;
+  margin-bottom: 0.35rem;
+  flex-wrap: wrap;
 }
 
-.experience-company-label {
-  color: #8b7655;
-  font-size: 10px;
+.details h3 {
+  font-size: 1.25rem;
   font-weight: 700;
-  letter-spacing: .16em;
-  text-transform: uppercase;
+  color: #1a1a1a;
+  margin: 0;
+  line-height: 1.3;
 }
 
-.experience-details h3 {
-  margin-top: 9px;
-  color: var(--green);
-  font-family: var(--serif);
-  font-size: clamp(28px, 3vw, 36px);
-  font-weight: 400;
+.date {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin: 0.25rem 0 1.25rem;
 }
 
-.experience-date { margin-top: 7px; color: #879187; font-size: 11px; }
-
+/* Role type badge */
 .experience-badge {
-  padding: 7px 11px;
-  border: 1px solid #dce6db;
-  border-radius: 999px;
-  background: #f1f5ee;
-  color: #54745d;
-  font-size: 9px;
+  font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: .08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  color: #7c3aed;
+  background: rgba(124, 58, 237, 0.08);
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  padding: 4px 10px;
+  border-radius: 20px;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
-.experience-points {
+/* ── Bullet Points ── */
+.details ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 15px;
-  list-style: none;
+  gap: 0.85rem;
 }
 
-.experience-points li {
+.details li {
   display: flex;
   align-items: flex-start;
-  gap: 11px;
-  color: #68756d;
-  font-size: 13px;
-  line-height: 1.75;
+  gap: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #4a4a4a;
+  opacity: 0;
+  animation: fadeUp 0.4s ease forwards;
 }
 
-.experience-points svg { flex: 0 0 auto; margin-top: 2px; color: var(--amber); }
-
-.experience-footnote {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-top: 29px;
-  padding-top: 18px;
-  border-top: 1px solid #edf0e9;
-  color: #89948b;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: .11em;
-  text-transform: uppercase;
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0);   }
 }
 
-.experience-footnote span { color: var(--amber); }
-.experience-footnote svg { margin-left: auto; color: var(--green); }
-
-@media (max-width: 850px) {
-  .experience-section { padding: 78px 20px; }
-  .experience-layout { grid-template-columns: 1fr; gap: 23px; }
-  .company-list { flex-direction: row; overflow-x: auto; border-left: 0; border-bottom: 1px solid #d6ded4; }
-  .company-button { min-width: 190px; border-left: 0; border-bottom: 2px solid transparent; margin-left: 0; }
-  .company-button.active { border-bottom-color: var(--amber); border-left-color: transparent; }
-  .company-current-dot { right: 12px; }
+.tick {
+  color: #7c3aed;
+  font-size: 0.85rem;
+  margin-top: 3px;
+  flex-shrink: 0;
 }
 
-@media (max-width: 560px) {
-  .experience-section { padding: 68px 18px; }
-  .experience-heading { align-items: flex-start; flex-direction: column; gap: 14px; margin-bottom: 28px; }
-  .experience-intro { font-size: 12px; }
-  .experience-details { padding: 24px 20px; }
-  .experience-detail-top { flex-direction: column; }
-  .experience-badge { align-self: flex-start; }
-  .experience-points li { font-size: 12px; }
-  .experience-footnote { flex-wrap: wrap; font-size: 8px; }
+/* ═══════════════════════════════════════════════
+   Responsive
+═══════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .experience-section {
+    padding: 4rem 1.5rem;
+  }
+
+  .experience-container {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .company-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-left: none;
+    border-bottom: 2px solid #e5e7eb;
+    padding-left: 0;
+    padding-bottom: 0;
+    gap: 0;
+  }
+
+  .company-button {
+    border-left: none;
+    border-bottom: 2px solid transparent;
+    margin-left: 0;
+    margin-bottom: -2px;
+    border-radius: 6px 6px 0 0;
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .company-button.active {
+    border-left-color: transparent;
+    border-bottom-color: #7c3aed;
+  }
+
+  .details {
+    transform: translateY(8px);
+  }
+
+  .details-visible {
+    transform: translateY(0);
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .experience-section {
+    padding: 3rem 1rem;
+  }
+
+  .details h3 {
+    font-size: 1.05rem;
+  }
+
+  .details li {
+    font-size: 0.93rem;
+  }
+
+  .experience-badge {
+    font-size: 0.62rem;
+  }
 }
