@@ -3,6 +3,7 @@ import { FaEnvelope, FaPhone, FaCopy, FaCheck, FaGithub, FaLinkedin, FaTwitter, 
 import './Contact.css';
 
 const base = import.meta.env.BASE_URL; 
+const contactEmail = 'pandeysuneel208@gmail.com';
 
 const socialLinks = [
   { icon: <FaGithub />,   label: 'GitHub',   href: 'https://github.com/LoneKuzuri',     color: '#1a1a1a' },
@@ -46,13 +47,12 @@ const Contact = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setFormStatus('sending');
-    // 👉 Replace with EmailJS / Formspree for real sending
-    setTimeout(() => {
-      setFormStatus('sent');
-      setFormData({ name: '', email: '', message: '' });
-      setTimeout(() => setFormStatus(null), 4000);
-    }, 1500);
+    const subject = `Portfolio contact from ${formData.name}`;
+    const body = `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`;
+    const mailtoUrl = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    setFormStatus(mailtoUrl);
+    window.location.href = mailtoUrl;
   };
 
   return (
@@ -75,17 +75,17 @@ const Contact = () => {
           </p>
 
           <div {...r('links', 0.3, 'contact-links')}>
-            <a href="mailto:pandeysuneel208@gmail.com" className="contact-link">
+            <a href={`mailto:${contactEmail}`} className="contact-link">
               <span className="contact-icon-wrap">
                 <FaEnvelope className="contact-icon" />
               </span>
               <div className="contact-link-text">
                 <span className="contact-link-label">Email</span>
-                <span className="contact-link-value">pandeysuneel208@gmail.com</span>
+                <span className="contact-link-value">{contactEmail}</span>
               </div>
               <button
                 className="contact-copy-btn"
-                onClick={(e) => { e.preventDefault(); handleCopy('pandeysuneel208@gmail.com', 'email'); }}
+                onClick={(e) => { e.preventDefault(); handleCopy(contactEmail, 'email'); }}
                 aria-label="Copy email"
               >
                 {copied === 'email' ? <FaCheck /> : <FaCopy />}
@@ -137,7 +137,7 @@ const Contact = () => {
          {/* uploading resume  */}
           <div {...r('resume', 0.6)}>
             <a
-              href={`${base}resume/Sunil_Pandey_Resume.pdf`} 
+              href={`${base}resume/Sunil_Pandey_CV.pdf`} 
               download
               className="contact-resume-btn"
             >
@@ -155,7 +155,7 @@ const Contact = () => {
             <div className="inner-circle" />
             <div className="profile-image">
               <img
-                src={`${base}images/profile.png`}
+                src={`${base}images/contact.png`}
                 alt="Sunil Pandey — Frontend Developer"
               />
             </div>
@@ -175,7 +175,7 @@ const Contact = () => {
           </p>
         </div>
 
-        <form className="contact-form" onSubmit={handleSubmit} noValidate>
+        <form className="contact-form" onSubmit={handleSubmit}>
           <div className="contact-form-row">
             <div className="contact-form-group">
               <label htmlFor="cf-name">Your Name</label>
@@ -218,21 +218,15 @@ const Contact = () => {
 
           <button
             type="submit"
-            className={`contact-form-submit${formStatus === 'sent' ? ' sent' : ''}`}
-            disabled={formStatus === 'sending'}
+            className="contact-form-submit"
           >
-            {formStatus === 'sending' ? (
-              <><span className="contact-form-spinner" /> Sending...</>
-            ) : formStatus === 'sent' ? (
-              <><FaCheck /> Message Sent!</>
-            ) : (
-              <><FaPaperPlane /> Send Message</>
-            )}
+            <><FaPaperPlane /> Open Email App</>
           </button>
 
-          {formStatus === 'sent' && (
-            <p className="contact-form-success">
-              ✅ Thanks! I'll get back to you within 24 hours.
+          {formStatus && (
+            <p className="contact-form-notice" role="status" aria-live="polite">
+              Your email app should open with the message ready to send. If it doesn't,{' '}
+              <a href={formStatus}>open the email draft</a>.
             </p>
           )}
         </form>

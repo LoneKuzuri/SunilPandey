@@ -22,7 +22,7 @@
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 2rem;
 }
 
@@ -90,7 +90,9 @@
 }
 
 .scroll-project-card {
-  min-width: 280px;
+  width: 280px;
+  min-width: 0;
+  flex: 0 0 280px;
   background: #ffffff;
   padding: 1.5rem;
   border-radius: 1rem;
@@ -185,7 +187,8 @@
   }
 
   .scroll-project-card {
-    min-width: 260px;
+    width: 260px;
+    flex-basis: 260px;
     padding: 1.2rem;
   }
 }

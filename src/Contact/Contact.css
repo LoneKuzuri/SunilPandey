@@ -76,6 +76,7 @@
   display: flex;
   align-items: center;
   gap: 1rem;
+  min-width: 0;
   color: #1a1a1a;
   text-decoration: none;
   padding: 0.9rem 1.2rem;
@@ -264,7 +265,7 @@
 
 .contact-form-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
 }
 
@@ -283,6 +284,8 @@
 
 .contact-form-group input,
 .contact-form-group textarea {
+  width: 100%;
+  min-width: 0;
   font-family: 'Poppins', sans-serif;
   font-size: 0.95rem;
   color: #1a1a1a;
@@ -327,29 +330,15 @@
   box-shadow: 0 8px 20px rgba(124,58,237,0.4);
 }
 .contact-form-submit:disabled { opacity: 0.75; cursor: not-allowed; }
-.contact-form-submit.sent { background: #16a34a; box-shadow: 0 4px 14px rgba(22,163,74,0.3); }
-
-/* Spinner */
-.contact-form-spinner {
-  width: 14px;
-  height: 14px;
-  border: 2px solid rgba(255,255,255,0.35);
-  border-top-color: #fff;
-  border-radius: 50%;
-  animation: spin 0.7s linear infinite;
-  display: inline-block;
-}
-@keyframes spin { to { transform: rotate(360deg); } }
-
-.contact-form-success {
+.contact-form-notice {
   font-size: 0.88rem;
-  color: #16a34a;
+  color: #4a4a4a;
   margin-top: 0.25rem;
-  animation: fadeUp 0.4s ease;
 }
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(6px); }
-  to   { opacity: 1; transform: translateY(0);   }
+
+.contact-form-notice a {
+  color: #6d28d9;
+  font-weight: 600;
 }
 
 /* ═══════════════════════════════════════════════
@@ -357,7 +346,12 @@
 ═══════════════════════════════════════════════ */
 
 @media (max-width: 992px) {
-  .contact-container { flex-direction: column; gap: 3rem; }
+  .contact-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3rem;
+  }
+  .contact-content { min-width: 0; }
   .right-content { order: -1; }
   .contact-description { max-width: 100%; }
 }
@@ -366,7 +360,7 @@
   .contact-section { padding: 4rem 1.5rem; }
   .contact-heading { font-size: 2rem; }
   .contact-form-wrapper { padding: 2rem 1.5rem; }
-  .contact-form-row { grid-template-columns: 1fr; }
+  .contact-form-row { grid-template-columns: minmax(0, 1fr); }
   .contact-form-submit { width: 100%; justify-content: center; }
   .contact-copy-btn { opacity: 0.5; } /* always visible on touch */
 }
