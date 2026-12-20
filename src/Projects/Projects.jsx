@@ -31,6 +31,12 @@ const Projects = ({ showLimited = true, scrollAnimation = false }) => {
       title: 'FoodieFinder',
       description: 'Restaurant discovery platform with real-time search, reviews, and ratings.',
     },
+    {
+      id: 5,
+      image: `${base}images/Himavat.png`,
+      title: 'Himalayan Silk Journeys',
+      description: 'A tours & travel website with real stories and proper route trackking for himalyan nation "Nepal". ',
+    }
   ];
 
   const displayedProjects = showLimited ? projects.slice(0, 2) : projects;

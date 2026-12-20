@@ -16,10 +16,10 @@ const experienceData = [
   },
   {
     company: 'Corpola Tech',
-    role: 'Frontend Developer Intern',
+    role: 'FullStack Developer',
     company_label: '@ Corpola Tech',
-    date: 'Dec 2025 – Present',
-    type: 'Internship · Current',
+    date: 'Aug 2026 – Present',
+    type: 'Current',
     points: [
       'Developed and maintained code for in-house and client websites primarily using HTML, CSS, Sass, JavaScript, and React.js.',
       'Manually tested sites in various browsers and mobile devices to ensure cross-browser compatibility and responsiveness.',

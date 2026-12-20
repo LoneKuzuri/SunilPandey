@@ -155,7 +155,7 @@ const Contact = () => {
             <div className="inner-circle" />
             <div className="profile-image">
               <img
-                src={`${base}images/profile.jpg`}
+                src={`${base}images/profile.png`}
                 alt="Sunil Pandey — Frontend Developer"
               />
             </div>

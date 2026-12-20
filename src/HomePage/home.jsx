@@ -23,7 +23,7 @@ const Home = () => {
           </div>
 
           <h1 className="title">
-            <span className="purple-text">Front</span>end Developer
+            <span className="purple-text">Full</span>-Stack Developer
           </h1>
           <h1 className="title">
             UI/UX <span className="purple-text">Designer</span> 
@@ -44,7 +44,7 @@ const Home = () => {
             <div className="outer-circle"></div>
             <div className="inner-circle"></div>
             <div className="profile-image">
-              <img src={`${base}images/profile.jpg`} alt="Sunil-Frontend Developer" />
+              <img src={`${base}images/profile.png`} alt="Sunil-Full-Stack Developer" />
             </div>
           </div>
         </div>
