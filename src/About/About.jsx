@@ -1,32 +1,50 @@
-import React from 'react'
-import './About.css'
+import React from 'react';
+import { ArrowUpRight, GraduationCap, Users } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import './About.css';
 
-const About = () => {
-  return (
-    <div className="about-section">
-      <h1>My Story<span className="purple-text">.</span></h1>
-
-      <p>
-        My journey into tech started in <span className="purple-text">2024</span>, driven by a genuine curiosity for how the web works and a passion for crafting experiences that look and feel great. I started by learning the fundamentals — HTML, CSS, and JavaScript — and quickly fell in love with <span className="purple-text">frontend development</span> and <span className="purple-text">UI/UX design</span>.
-      </p>
-
-      <p>
-        My first real-world step was an internship at <span className="purple-text">FourBit Technologies</span>.
-      </p>
-
-      <p>
-        Building on that experience, I joined <span className="purple-text">Corpola Tech</span> as a Frontend Developer and UI/UX Designer, the role I'm currently in. Here I work across in-house and client projects using <span className="purple-text">React.js, JavaScript, Sass,</span> and CSS, while also taking ownership of design decisions to ensure every interface is responsive, accessible, and cross-browser tested.
-      </p>
-
-      <p>
-        Along the way I've developed a solid set of skills spanning <span className="purple-text">responsive design</span>, wireframing, user research, and frontend engineering, always with the goal of bridging the gap between great design and clean, maintainable code.
-      </p>
-
-      <p>
-        I'm still early in my journey, but I show up every day committed to growing, building, and creating things I'm proud of. And honestly? I love what I do! 💜
-      </p>
+const About = () => (
+  <section className="about-section" id="about">
+    <div className="about-copy">
+      <p className="section-eyebrow">A LITTLE ABOUT ME</p>
+      <h2 className="section-title">Curious by nature.<br /><em>Builder by choice.</em></h2>
+      <div className="about-body">
+        <p>
+          I'm Sunil Pandey, a Nepal-based full-stack developer and UI/UX designer.
+          With a background in computer science, I enjoy bringing together clear
+          design, thoughtful engineering, and an understanding of the people
+          who use the products we build.
+        </p>
+        <p>
+          At Corpola Tech, I work across modern web applications — from shaping
+          interfaces to building backend services and working with data. I care
+          about the details users notice and the foundations they don't.
+        </p>
+        <p>
+          Beyond product work, I'm involved in Nepal's open-tech community.
+          Through community learning and events, I've helped create opportunities
+          for more than 500 students to explore technology and open knowledge.
+        </p>
+      </div>
+      <Link to="/about" className="about-link">More about my journey <ArrowUpRight size={16} /></Link>
     </div>
-  )
-}
+
+    <aside className="about-aside">
+      <div className="about-note">
+        <span className="about-note-icon"><GraduationCap size={20} /></span>
+        <div><strong>Computer Science</strong><small>B.Sc. CSIT · Tribhuvan University</small></div>
+      </div>
+      <div className="about-note">
+        <span className="about-note-icon"><Users size={20} /></span>
+        <div><strong>Open Tech Community</strong><small>Community learning &amp; open knowledge</small></div>
+      </div>
+      <div className="about-quote">
+        <span>“</span>
+        <p>Good technology should feel useful, intuitive, and considered.</p>
+        <small>MY APPROACH TO BUILDING</small>
+      </div>
+    </aside>
+  </section>
+);
 
 export default About;

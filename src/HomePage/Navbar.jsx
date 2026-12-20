@@ -1,96 +1,63 @@
-import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { Menu, X, MessageCircle } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import './Navbar.css';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [scrollPosition, setScrollPosition] = useState(0);
+  const location = useLocation();
 
-  const toggleMenu = () => {
-    if (!isMenuOpen) {
-      
-      setScrollPosition(window.pageYOffset);
-    }
-    setIsMenuOpen(!isMenuOpen);
-  };
-
-  const closeMenu = () => {
+  useEffect(() => {
     setIsMenuOpen(false);
-  };
+  }, [location.pathname, location.hash]);
 
   useEffect(() => {
-    
-    if (isMenuOpen) {
-      document.body.classList.add('mobile-menu-open');
-      document.body.style.top = `-${scrollPosition}px`;
-    } else {
-      document.body.classList.remove('mobile-menu-open');
-      window.scrollTo(0, scrollPosition);
-      document.body.style.top = '';
-    }
-  }, [isMenuOpen, scrollPosition]);
+    document.body.classList.toggle('mobile-menu-open', isMenuOpen);
+    return () => document.body.classList.remove('mobile-menu-open');
+  }, [isMenuOpen]);
 
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 768) {
-        setIsMenuOpen(false);
-      }
-    };
-    
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+  const closeMenu = () => setIsMenuOpen(false);
 
   return (
-    <nav className="navbar">
-      <div className="nav-container">
-        <div className="nav-content">
-          <Link to="/" className="logo" onClick={closeMenu}>
-            Suneel
-          </Link>
-
-          <div className="nav-menu">
-            <Link to="/" className="nav-link" onClick={closeMenu}>
-              Home
-            </Link>
-            <Link to="/projects" className="nav-link" onClick={closeMenu}>
-              Projects
-            </Link>
-           <Link to="/about" className="nav-link" onClick={closeMenu}>
-              About
-            </Link>
-          </div>
-
-          <Link to="/contact" className="contact-button">
-            <MessageCircle size={18} />
+    <header className="site-header">
+      <nav className="nav-container" aria-label="Main navigation">
+        <Link to="/" className="nav-brand" onClick={closeMenu} aria-label="Sunil Pandey home">
+          <span className="brand-monogram">SP<span>.</span></span>
+          <span className="brand-name">Sunil Pandey<small>Developer &amp; Designer</small></span>
         </Link>
 
-          <button
-            className="mobile-menu-btn"
-            onClick={toggleMenu}
-            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-          >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+        <div className="nav-links">
+          <Link to="/" className="nav-link">Home</Link>
+          <Link to="/projects" className="nav-link">Projects</Link>
+          <Link to="/#experience" className="nav-link">Experience</Link>
+          <Link to="/about" className="nav-link">About</Link>
         </div>
 
-        <div className={`mobile-menu ${isMenuOpen ? 'mobile-menu-open' : ''}`}>
-          <Link to="/" className="mobile-nav-link" onClick={closeMenu}>
-            Home
-          </Link>
-         <Link to="/projects" className="mobile-nav-link" onClick={closeMenu}>
-            Projects
-          </Link>
-          <Link to="/about" className="mobile-nav-link" onClick={closeMenu}>
-            About
-          </Link>
-         <Link to="/contact" className="mobile-nav-link" onClick={closeMenu}>
-            Get in Touch
+        <div className="nav-actions">
+          <Link to="/contact" className="nav-cta">
+            Let's talk <ArrowUpRight size={16} strokeWidth={2} />
           </Link>
         </div>
+
+        <button
+          type="button"
+          className="mobile-menu-btn"
+          onClick={() => setIsMenuOpen((open) => !open)}
+          aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={isMenuOpen}
+        >
+          {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
+      </nav>
+
+      <div className={'mobile-menu' + (isMenuOpen ? ' mobile-menu-open' : '')}>
+        <Link to="/" className="mobile-nav-link" onClick={closeMenu}>Home</Link>
+        <Link to="/projects" className="mobile-nav-link" onClick={closeMenu}>Projects</Link>
+        <Link to="/#experience" className="mobile-nav-link" onClick={closeMenu}>Experience</Link>
+        <Link to="/about" className="mobile-nav-link" onClick={closeMenu}>About</Link>
+        <Link to="/contact" className="mobile-nav-cta" onClick={closeMenu}>Let's talk <ArrowUpRight size={17} /></Link>
       </div>
-    </nav>
+    </header>
   );
 };
 
