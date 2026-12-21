@@ -14,7 +14,7 @@ const About = () => {
       </p>
 
       <p className="mb-5 text-base leading-8 text-neutral-700">
-        Building on that experience, I joined <span className="font-semibold text-violet-700">Corpola Tech</span> as a Frontend Developer and UI/UX Designer, the role I'm currently in. Here I work across in-house and client projects using <span className="font-semibold text-violet-700">React.js, JavaScript, Sass,</span> and CSS, while also taking ownership of design decisions to ensure every interface is responsive, accessible, and cross-browser tested.
+        Building on that experience, I joined <span className="font-semibold text-violet-700">Corpola Tech</span> as a FullStack Developer and UI/UX Designer, the role I'm currently in. Here I work across in-house and client projects using <span className="font-semibold text-violet-700">React.js, JavaScript, Sass,</span> and CSS, while also taking ownership of design decisions to ensure every interface is responsive, accessible, and cross-browser tested.
       </p>
 
       <p className="mb-5 text-base leading-8 text-neutral-700">
