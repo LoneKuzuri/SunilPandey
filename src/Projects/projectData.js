@@ -16,12 +16,12 @@ const projects = [
     websiteUrl: null,
   },
   {
-    id: 'ecocart',
-    image: `${base}images/ecoCart.avif`,
-    title: 'EcoCart',
-    description: 'E-commerce platform promoting eco-friendly products with payment integration.',
+    id: 'subhaomenterprises',
+    image: `${base}images/Subha Om Enterprises.png`,
+    title: 'Subha Om Enterprises',
+    description: 'A leading wholesale Kirana store in Nepal with wide range of products.',
     details:
-      'EcoCart is an e-commerce experience for discovering and shopping for eco-friendly products. It brings a sustainability-focused product catalogue together with an integrated payment flow.',
+      'Subha Om Enterprises is a leading wholesale Kirana store in Nepal, offering a wide range of products to meet the diverse needs of its customers.',
     highlights: [
       'E-commerce experience for eco-friendly products',
       'Product discovery and browsing',
