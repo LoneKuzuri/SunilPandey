@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import './Experience.css';
 
 const experienceData = [
   {
@@ -31,20 +30,20 @@ const experienceData = [
 const CompanyDetails = ({ data, visible }) => {
   const { role, company_label, date, type, points } = data;
   return (
-    <div className={`details ${visible ? 'details-visible' : ''}`}>
-      <div className="details-header">
+    <div className={`min-w-0 flex-1 transition-all duration-200 ${visible ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'}`}>
+      <div className="mb-1 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h3>
-            {role}&nbsp;<span className="purple-text">{company_label}</span>
+          <h3 className="text-xl font-bold leading-snug text-neutral-900">
+            {role}&nbsp;<span className="text-violet-700">{company_label}</span>
           </h3>
-          <p className="date">{date}</p>
+          <p className="mb-5 mt-1 text-sm text-neutral-500">{date}</p>
         </div>
-        <span className="experience-badge">{type}</span>
+        <span className="shrink-0 rounded-full border border-violet-700/20 bg-violet-700/10 px-2.5 py-1 text-[0.68rem] font-bold uppercase tracking-widest text-violet-700">{type}</span>
       </div>
-      <ul>
+      <ul className="m-0 flex list-none flex-col gap-3.5 p-0">
         {points.map((point, i) => (
-          <li key={i} style={{ animationDelay: `${i * 0.08}s` }}>
-            <span className="tick">&#10003;</span>
+          <li key={i} className="flex items-start gap-3 text-base leading-relaxed text-neutral-700">
+            <span className="mt-1 shrink-0 text-sm text-violet-700">&#10003;</span>
             {point}
           </li>
         ))}
@@ -67,22 +66,22 @@ const Experience = () => {
   };
 
   return (
-    <div className="experience-section">
-      <h2 className="section-title">
-        Experience<span className="purple-dot">.</span>
+    <div className="bg-neutral-50 px-4 py-12 sm:px-8 sm:py-20">
+      <h2 className="mb-10 text-3xl font-bold text-neutral-900 sm:text-4xl">
+        Experience<span className="text-violet-700">.</span>
       </h2>
 
-      <div className="experience-container">
-        <div className="company-list">
+      <div className="flex flex-col gap-6 md:flex-row md:items-start md:gap-12">
+        <div className="flex flex-wrap gap-1 border-b-2 border-neutral-200 md:min-w-[180px] md:flex-col md:border-b-0 md:border-l-2">
           {experienceData.map((exp, index) => (
             <button
               key={index}
-              className={`company-button ${index === activeIndex ? 'active' : ''}`}
+              className={`relative -mb-0.5 flex items-center justify-between gap-2 rounded-t-md border-b-2 px-4 py-2.5 text-left text-sm transition-colors md:-ml-0.5 md:mb-0 md:rounded-r-md md:rounded-tl-none md:border-b-0 md:border-l-2 md:py-3 ${index === activeIndex ? 'border-violet-700 bg-violet-700/5 font-semibold text-violet-700 md:border-l-violet-700' : 'border-transparent text-neutral-500 hover:bg-violet-700/5 hover:text-violet-700'}`}
               onClick={() => handleSwitch(index)}
             >
               <span className="company-button-name">{exp.company}</span>
               {exp.type.includes('Current') && (
-                <span className="company-button-dot" aria-label="Current role" />
+                <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-green-500" aria-label="Current role" />
               )}
             </button>
           ))}

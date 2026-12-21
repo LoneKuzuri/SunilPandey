@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import './AboutPage.css';
 
 const experienceData = [
  {
@@ -43,11 +42,11 @@ const AboutPage = () => {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <div className="about-page">
+    <div className="bg-gray-50 px-4 py-10 text-neutral-800 sm:px-8">
       {/* About Me */}
-      <section className="about-section">
-        <h1 className="about-title">About <span className="highlight">Me</span></h1>
-        <p className="about-text">
+      <section className="mb-12">
+        <h1 className="relative mb-6 inline-block text-3xl font-bold after:absolute after:-bottom-2 after:left-0 after:h-1 after:w-0 after:animate-[underline_1.2s_ease-out_0.5s_forwards] after:rounded after:bg-violet-700 sm:text-4xl">About <span className="text-violet-700">Me</span></h1>
+        <p className="max-w-[700px] text-base leading-relaxed opacity-0 animate-[fade-in_1s_ease-out_0.8s_forwards] sm:text-lg">
           Hello! I'm <strong>Sunil Pandey</strong>, a passionate Frontend Developer from Nepal 🇳🇵.
           I enjoy crafting user-friendly interfaces using React, JavaScript, and modern CSS tools. <br /><br />
           I'm constantly learning and building cool web experiences that blend design and code.
@@ -55,25 +54,25 @@ const AboutPage = () => {
       </section>
 
       {/* Experience */}
-      <section className="experience-section">
-        <h2 className="section-title">Experience<span className="highlight">.</span></h2>
-        <div className="experience-container">
-          <div className="company-buttons">
+      <section className="mb-12">
+        <h2 className="relative mb-8 inline-block text-3xl font-bold after:absolute after:-bottom-2 after:left-0 after:h-1 after:w-0 after:animate-[underline_1.2s_ease-out_0.5s_forwards] after:rounded after:bg-violet-700 sm:text-4xl">Experience<span className="text-violet-700">.</span></h2>
+        <div className="flex flex-col gap-5">
+          <div className="mb-2 flex flex-wrap gap-2.5">
             {experienceData.map((exp, index) => (
               <button
                 key={index}
                 onClick={() => setActiveIndex(index)}
-                className={`company-btn ${index === activeIndex ? 'active' : ''}`}
+                className={`rounded-md border px-4 py-2.5 font-medium transition-all hover:-translate-y-0.5 hover:shadow-md ${index === activeIndex ? 'border-violet-700 bg-violet-700 text-white shadow-md' : 'border-neutral-300 bg-white text-neutral-800 hover:border-violet-700 hover:text-violet-700'}`}
               >
                 {exp.company}
               </button>
             ))}
           </div>
 
-          <div className="experience-details">
-            <h3 className="role">{experienceData[activeIndex].role}</h3>
-            <p className="date">{experienceData[activeIndex].date}</p>
-            <ul className="points">
+          <div className="rounded-xl bg-white p-5 shadow-md sm:p-6">
+            <h3 className="mb-1 text-lg font-bold sm:text-xl">{experienceData[activeIndex].role}</h3>
+            <p className="mb-3 text-sm text-neutral-500">{experienceData[activeIndex].date}</p>
+            <ul className="list-disc space-y-2 pl-5 leading-relaxed">
               {experienceData[activeIndex].points.map((point, i) => (
                 <li key={i}>{point}</li>
               ))}
@@ -83,15 +82,15 @@ const AboutPage = () => {
       </section>
 
       {/* Skills */}
-      <section className="skills-section">
-        <h2 className="section-title">Skills<span className="highlight">.</span></h2>
-        <div className="skills-grid">
+      <section>
+        <h2 className="relative mb-8 inline-block text-3xl font-bold after:absolute after:-bottom-2 after:left-0 after:h-1 after:w-0 after:animate-[underline_1.2s_ease-out_0.5s_forwards] after:rounded after:bg-violet-700 sm:text-4xl">Skills<span className="text-violet-700">.</span></h2>
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {skillsData.map((group, index) => (
-            <div key={index} className="skill-card">
-              <h3 className="skill-title">{group.title}</h3>
-              <ul className="skill-list">
+            <div key={index} className="rounded-xl bg-white p-5 shadow-md transition-transform hover:-translate-y-1">
+              <h3 className="mb-3 flex items-center text-lg font-bold text-violet-700">{group.title}</h3>
+              <ul className="list-none space-y-2 p-0">
                 {group.list.map((item, i) => (
-                  <li key={i}>✓ {item}</li>
+                  <li key={i} className="text-neutral-700">✓ {item}</li>
                 ))}
               </ul>
             </div>

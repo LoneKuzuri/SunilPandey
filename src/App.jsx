@@ -13,7 +13,6 @@ import ProjectsPage from './ProjectsPage/ProjectsPage';
 import ProjectDetails from './Projects/ProjectDetails';
 import WebsiteComingSoon from './Projects/WebsiteComingSoon';
 import AboutPage from './AboutPage/AboutPage';
-import './App.css';
 
 const App = () => {
   return (
