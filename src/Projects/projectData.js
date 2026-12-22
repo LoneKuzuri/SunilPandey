@@ -1,31 +1,74 @@
 const base = import.meta.env.BASE_URL;
 
+// Optional fields supported by ProjectCard and ProjectDetails:
+//   techStack: ['React.js', 'Node.js', ...]
+//   githubUrl: 'https://github.com/...'
 const projects = [
+  {
+    id: 'himavat',
+    image: `${base}images/himavat.webp`,
+    title: 'Himavat',
+    subtitle: 'Himalayan Silk Journeys — Nepal Travel Platform',
+    category: 'Travel',
+    description:
+      'A Nepal tours and travel platform featuring private journeys, seasonal trip discovery, and route planning across the Himalayas.',
+    details:
+      'Himavat (Himalayan Silk Journeys) is a tours and travel website focused on Nepal. It brings together real travel stories, destination search by duration and season, and route information to help visitors plan journeys across the Himalayas.',
+    highlights: [
+      'Destination, duration, and travel-month discovery bar',
+      'Seasonal journey browsing for Nepal (Spring, Monsoon, Autumn, Winter)',
+      'Curated travel stories and Himalayan route details',
+    ],
+    websiteUrl: 'https://lonekuzuri-himalayan-silk-journeys.pandey-sunil.workers.dev/',
+  },
+  {
+    id: 'subhaomenterprises',
+    image: `${base}images/subha-om-enterprises.webp`,
+    title: 'Subha Om Enterprises',
+    subtitle: 'B2B Wholesale Kirana Storefront',
+    category: 'E-Commerce',
+    description:
+      'A wholesale Kirana e-commerce storefront in Nepal with category browsing, MOQ & VAT pricing, and shopping-list restock ordering.',
+    details:
+      'Subha Om Enterprises is a wholesale Kirana store in Nepal built for shopkeepers restocking inventory. It streamlines bulk ordering through organized product categories, transparent MOQ and VAT pricing, shopping lists, and direct WhatsApp order confirmation.',
+    highlights: [
+      'Wholesale catalog with category navigation and product search',
+      'Shopping-list restock workflow with MOQ and VAT-compliant pricing',
+      'Instant B2B order confirmation via WhatsApp',
+    ],
+    websiteUrl: 'https://subha-om-enterprises.vercel.app/',
+  },
   {
     id: 'taskflow',
     image: `${base}images/taskflow.avif`,
     title: 'TaskFlow',
-    description: 'Task management system with drag-and-drop, real-time collaboration, and responsive layout.',
+    subtitle: 'Task Management Workspace',
+    category: 'Web App',
+    description:
+      'Task management system with drag-and-drop workflows, real-time collaboration, and a responsive dashboard layout.',
     details:
       'TaskFlow is a task management workspace built to make organizing work straightforward. Users can manage tasks with drag-and-drop interactions and collaborate in real time, while the responsive layout keeps the experience usable across screen sizes.',
     highlights: [
       'Drag-and-drop task management',
       'Real-time collaboration',
-      'Responsive layout',
+      'Responsive dashboard layout',
     ],
     websiteUrl: null,
   },
   {
-    id: 'subhaomenterprises',
-    image: `${base}images/Subha Om Enterprises.png`,
-    title: 'Subha Om Enterprises',
-    description: 'A leading wholesale Kirana store in Nepal with wide range of products.',
+    id: 'foodiefinder',
+    image: `${base}images/foodieFinder.avif`,
+    title: 'FoodieFinder',
+    subtitle: 'Restaurant Discovery Platform',
+    category: 'Web App',
+    description:
+      'Restaurant discovery platform with map-based search, category filters, reviews, and star ratings.',
     details:
-      'Subha Om Enterprises is a leading wholesale Kirana store in Nepal, offering a wide range of products to meet the diverse needs of its customers.',
+      'FoodieFinder helps people discover restaurants using real-time search, map pins, dietary filters, and community ratings, making it easier to explore nearby dining options.',
     highlights: [
-      'E-commerce experience for eco-friendly products',
-      'Product discovery and browsing',
-      'Payment integration',
+      'Restaurant discovery with interactive map view',
+      'Real-time search and category filters',
+      'Community reviews and star ratings',
     ],
     websiteUrl: null,
   },
@@ -33,43 +76,17 @@ const projects = [
     id: 'eventplanner',
     image: `${base}images/eventPlanner.avif`,
     title: 'EventPlanner',
-    description: 'Event planning app to organise and manage events effortlessly.',
-    details:
-      'EventPlanner is an application for organizing and managing events in one place. Its goal is to make the planning process clear and effortless for event organizers.',
-    highlights: [
-      'Event planning and organization',
-      'Event management in one place',
-    ],
-    websiteUrl: null,
-  },
-  {
-    id: 'foodiefinder',
-    image: `${base}images/FoodBlog.png`,
-    title: 'FoodieFinder',
-    description: 'Restaurant discovery platform with real-time search, reviews, and ratings.',
-    details:
-      'FoodieFinder helps people discover restaurants using real-time search and information from reviews and ratings, making it easier to explore dining options.',
-    highlights: [
-      'Restaurant discovery',
-      'Real-time search',
-      'Reviews and ratings',
-    ],
-    websiteUrl: null,
-  },
-  {
-    id: 'himavat',
-    image: `${base}images/Himavat.png`,
-    title: 'Himalayan Silk Journeys',
+    subtitle: 'Timeline & Schedule Organizer',
+    category: 'Web App',
     description:
-      'A tours & travel website with real stories and proper route tracking for the Himalayan nation of Nepal.',
+      'Event planning app to organize timelines, schedules, and recurring events in one place.',
     details:
-      'Himalayan Silk Journeys is a tours and travel website focused on Nepal. It brings together real travel stories and route information to help visitors explore journeys through the Himalayas and discover the experiences the country has to offer.',
+      'EventPlanner is an application for organizing and managing events in one place. Its timeline view makes scheduling and coordinating plans clear and effortless for organizers.',
     highlights: [
-      'Tours and travel in Nepal',
-      'Travel stories',
-      'Route information for Himalayan journeys',
+      'Visual timeline and schedule planning',
+      'Centralized event management in one workspace',
     ],
-    websiteUrl: 'https://lonekuzuri-himalayan-silk-journeys.pandey-sunil.workers.dev/',
+    websiteUrl: null,
   },
 ];
 

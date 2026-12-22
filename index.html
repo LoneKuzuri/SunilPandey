@@ -2,10 +2,49 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sunil Pandey</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <title>Sunil Pandey — Full-Stack Developer &amp; UI/UX Designer</title>
+    <meta
+      name="description"
+      content="Portfolio of Sunil Pandey, a Full-Stack Developer and UI/UX Designer based in Nepal building fast, accessible web applications with React, Node.js, and PostgreSQL."
+    />
+    <meta name="theme-color" content="#6d28d9" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sunil Pandey — Full-Stack Developer &amp; UI/UX Designer" />
+    <meta
+      property="og:description"
+      content="Explore web applications, travel platforms, e-commerce builds, and UI/UX work by Sunil Pandey."
+    />
+    <meta property="og:url" content="https://lonekuzuri.github.io/SunilPandey/" />
+    <meta property="og:image" content="https://lonekuzuri.github.io/SunilPandey/images/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sunil Pandey — Full-Stack Developer and UI/UX Designer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sunil Pandey — Full-Stack Developer &amp; UI/UX Designer" />
+    <meta
+      name="twitter:description"
+      content="Full-Stack Developer and UI/UX Designer based in Nepal."
+    />
+    <meta name="twitter:image" content="https://lonekuzuri.github.io/SunilPandey/images/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (stored === 'dark' || (!stored && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

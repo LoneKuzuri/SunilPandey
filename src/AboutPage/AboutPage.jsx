@@ -1,103 +1,156 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { FaExternalLinkAlt } from 'react-icons/fa';
+import Experience from '../Experience/Experience';
+import Skills from '../Skills/Skills';
+import { educationData, siteConfig, volunteeringData } from '../data/portfolioData';
 
-const experienceData = [
- {
-      company: 'FourBit Technologies',
-      role: 'Frontend Developer Intern @ FourBit Technologies',
-      date: 'March - June 2025',
-      points: [
-        'Worked with a team to build a marketing website and e-commerce platform for blistabloc, an ambitious startup.',
-        'Helped solidify a brand direction for blistabloc that spans both packaging and web.',
-        'Interfaced with clients on a weekly basis, providing technological expertise.'
-      ]
-    },
-    {
-      company: 'Corpola Tech',
-      role: 'FullStack Developer @ Corpola Tech',
-      date: 'Aug 2026 - Present',
-      points: [
-        'Developed and maintained code for in-house and client websites primarily using HTML, CSS, Sass, JavaScript, and React.js',
-        'Manually tested sites in various browsers and mobile devices to ensure cross-browser compatibility and responsiveness.',
-        'Clients included Reliance College'
-      ]
-    },
-];
-
-const skillsData = [
-  {
-    title: 'Web Design',
-    list: ['UI/UX Design', 'Responsive Design', 'Wireframing', 'User Research'],
-  },
-  {
-    title: 'Frontend',
-    list: ['JavaScript', 'ReactJS', 'CSS3'],
-  },
-  {
-    title: 'Soft Skills',
-    list: ['Communication', 'Collaboration', 'Commitment', 'Leadership'],
-  },
-];
+const base = import.meta.env.BASE_URL;
 
 const AboutPage = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
-
   return (
-    <div className="bg-gray-50 px-4 py-10 text-neutral-800 sm:px-8">
-      {/* About Me */}
-      <section className="mb-12">
-        <h1 className="relative mb-6 inline-block text-3xl font-bold after:absolute after:-bottom-2 after:left-0 after:h-1 after:w-0 after:animate-[underline_1.2s_ease-out_0.5s_forwards] after:rounded after:bg-violet-700 sm:text-4xl">About <span className="text-violet-700">Me</span></h1>
-        <p className="max-w-[700px] text-base leading-relaxed opacity-0 animate-[fade-in_1s_ease-out_0.8s_forwards] sm:text-lg">
-          Hello! I'm <strong>Sunil Pandey</strong>, a passionate Frontend Developer from Nepal 🇳🇵.
-          I enjoy crafting user-friendly interfaces using React, JavaScript, and modern CSS tools. <br /><br />
-          I'm constantly learning and building cool web experiences that blend design and code.
-        </p>
-      </section>
-
-      {/* Experience */}
-      <section className="mb-12">
-        <h2 className="relative mb-8 inline-block text-3xl font-bold after:absolute after:-bottom-2 after:left-0 after:h-1 after:w-0 after:animate-[underline_1.2s_ease-out_0.5s_forwards] after:rounded after:bg-violet-700 sm:text-4xl">Experience<span className="text-violet-700">.</span></h2>
-        <div className="flex flex-col gap-5">
-          <div className="mb-2 flex flex-wrap gap-2.5">
-            {experienceData.map((exp, index) => (
-              <button
-                key={index}
-                onClick={() => setActiveIndex(index)}
-                className={`rounded-md border px-4 py-2.5 font-medium transition-all hover:-translate-y-0.5 hover:shadow-md ${index === activeIndex ? 'border-violet-700 bg-violet-700 text-white shadow-md' : 'border-neutral-300 bg-white text-neutral-800 hover:border-violet-700 hover:text-violet-700'}`}
+    <main className="bg-slate-50 text-slate-900 transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
+      <div className="mx-auto w-full max-w-[1100px] space-y-16 px-4 py-12 sm:px-6 sm:py-16 lg:space-y-20 lg:px-8">
+        {/* Intro with matching studio portrait */}
+        <section className="grid animate-[fade-up_0.6s_ease-out_both] grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
+          <div>
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-violet-700 dark:text-violet-400">
+              Background
+            </p>
+            <h1 className="relative mb-6 inline-block text-3xl font-bold text-slate-900 after:absolute after:-bottom-2 after:left-0 after:h-1 after:w-0 after:animate-[underline_0.9s_ease-out_0.2s_forwards] after:rounded after:bg-violet-700 dark:text-slate-100 dark:after:bg-violet-400 sm:text-5xl">
+              About <span className="text-violet-700 dark:text-violet-400">Me</span>
+            </h1>
+            <div className="max-w-[65ch] space-y-4 text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
+              <p>
+                Hello! I&apos;m{' '}
+                <strong className="font-semibold text-slate-900 dark:text-slate-100">
+                  {siteConfig.name}
+                </strong>
+                , a {siteConfig.role} based in {siteConfig.location}. I build reliable web
+                applications across the stack — combining clean UI/UX design with React.js, Node.js,
+                and PostgreSQL.
+              </p>
+              <p>
+                Alongside engineering enterprise software, I mentor students and organize community
+                workshops at{' '}
+                <a
+                  href={volunteeringData.organizationUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-violet-700 hover:underline dark:text-violet-400"
+                >
+                  {volunteeringData.organization}
+                  <FaExternalLinkAlt className="text-[11px]" aria-hidden="true" />
+                </a>{' '}
+                focused on practical AI tooling and open-source collaboration.
+              </p>
+            </div>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a
+                href={siteConfig.resumePath}
+                download
+                className="rounded-lg bg-violet-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-violet-800 dark:bg-violet-600 dark:hover:bg-violet-500"
               >
-                {exp.company}
-              </button>
-            ))}
+                Download Resume
+              </a>
+              <Link
+                to="/contact"
+                className="rounded-lg border-[1.5px] border-violet-700 bg-white px-5 py-2.5 text-sm font-semibold text-violet-700 transition-colors hover:bg-violet-50 dark:border-violet-400/70 dark:bg-slate-900 dark:text-violet-300 dark:hover:bg-violet-500/15"
+              >
+                Get In Touch
+              </Link>
+            </div>
           </div>
 
-          <div className="rounded-xl bg-white p-5 shadow-md sm:p-6">
-            <h3 className="mb-1 text-lg font-bold sm:text-xl">{experienceData[activeIndex].role}</h3>
-            <p className="mb-3 text-sm text-neutral-500">{experienceData[activeIndex].date}</p>
-            <ul className="list-disc space-y-2 pl-5 leading-relaxed">
-              {experienceData[activeIndex].points.map((point, i) => (
-                <li key={i}>{point}</li>
+          <div className="mx-auto w-full max-w-[300px] lg:max-w-none">
+            <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-2 shadow-lg dark:border-slate-700/80 dark:bg-slate-900">
+              <div className="aspect-[3/4] w-full overflow-hidden rounded-2xl bg-slate-800">
+                <img
+                  src={`${base}images/story-portrait.webp`}
+                  alt="Sunil Pandey smiling in a charcoal blazer"
+                  width="800"
+                  height="1067"
+                  decoding="async"
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Shared Experience section */}
+        <Experience embedded />
+
+        {/* Shared Skills section */}
+        <Skills embedded />
+
+        {/* Education & Volunteering */}
+        <section className="grid grid-cols-1 gap-8 md:grid-cols-2" aria-label="Education and volunteering">
+          <div className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8">
+            <h2 className="mb-6 text-2xl font-bold text-slate-900 dark:text-slate-100">
+              Education<span className="text-violet-700 dark:text-violet-400">.</span>
+            </h2>
+            <div className="space-y-6">
+              {educationData.map((edu) => (
+                <div
+                  key={edu.degree}
+                  className="border-l-2 border-violet-700/30 pl-4 dark:border-violet-400/40"
+                >
+                  <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
+                    {edu.degree}
+                  </h3>
+                  <p className="mt-0.5 text-sm font-medium text-violet-700 dark:text-violet-400">
+                    {edu.institution}
+                  </p>
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                    {edu.date} · {edu.location}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8">
+            <h2 className="mb-6 text-2xl font-bold text-slate-900 dark:text-slate-100">
+              Community<span className="text-violet-700 dark:text-violet-400">.</span>
+            </h2>
+            <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
+              {volunteeringData.role}
+            </h3>
+            <p className="mt-1 text-sm font-semibold">
+              <a
+                href={volunteeringData.organizationUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-violet-700 transition-colors hover:text-violet-800 hover:underline dark:text-violet-400 dark:hover:text-violet-300"
+              >
+                {volunteeringData.organization}
+                <FaExternalLinkAlt className="text-[11px]" aria-hidden="true" />
+              </a>
+            </p>
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              {volunteeringData.date} · {volunteeringData.location}
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              {volunteeringData.summary}
+            </p>
+            <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+              {volunteeringData.points.map((point) => (
+                <li key={point} className="flex items-start gap-2.5">
+                  <span
+                    className="mt-0.5 shrink-0 font-bold text-violet-700 dark:text-violet-400"
+                    aria-hidden="true"
+                  >
+                    &#10003;
+                  </span>
+                  <span>{point}</span>
+                </li>
               ))}
             </ul>
           </div>
-        </div>
-      </section>
-
-      {/* Skills */}
-      <section>
-        <h2 className="relative mb-8 inline-block text-3xl font-bold after:absolute after:-bottom-2 after:left-0 after:h-1 after:w-0 after:animate-[underline_1.2s_ease-out_0.5s_forwards] after:rounded after:bg-violet-700 sm:text-4xl">Skills<span className="text-violet-700">.</span></h2>
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {skillsData.map((group, index) => (
-            <div key={index} className="rounded-xl bg-white p-5 shadow-md transition-transform hover:-translate-y-1">
-              <h3 className="mb-3 flex items-center text-lg font-bold text-violet-700">{group.title}</h3>
-              <ul className="list-none space-y-2 p-0">
-                {group.list.map((item, i) => (
-                  <li key={i} className="text-neutral-700">✓ {item}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
-    </div>
+        </section>
+      </div>
+    </main>
   );
 };
 

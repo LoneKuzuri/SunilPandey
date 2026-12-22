@@ -1,13 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: 'Poppins', sans-serif;
-  --animate-project-scroll: project-scroll 20s linear infinite;
-
-  @keyframes project-scroll {
-    to { transform: translateX(-50%); }
-  }
+  --font-sans: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   @keyframes wave {
     0%, 100% { transform: rotate(0deg); }
@@ -22,44 +17,89 @@
   }
 
   @keyframes slide-in-left {
-    from { opacity: 0; transform: translateX(-50px); }
+    from { opacity: 0; transform: translateX(-32px); }
     to { opacity: 1; transform: translateX(0); }
   }
 
   @keyframes slide-in-right {
-    from { opacity: 0; transform: translateX(50px); }
+    from { opacity: 0; transform: translateX(32px); }
     to { opacity: 1; transform: translateX(0); }
   }
 
-  @keyframes fade-in-left {
-    from { opacity: 0; transform: translateX(-50px); }
-    to { opacity: 1; transform: translateX(0); }
-  }
-
-  @keyframes fade-in-right {
-    from { opacity: 0; transform: translateX(50px); }
-    to { opacity: 1; transform: translateX(0); }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
   @keyframes underline {
     to { width: 100%; }
   }
+}
 
-  @keyframes fade-in {
-    to { opacity: 1; }
-  }
+@keyframes ribbon-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes ribbon-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
 }
 
 @layer base {
-  * {
-    @apply box-border;
-  }
-
   html {
     @apply scroll-smooth;
   }
 
   body {
-    @apply m-0 font-sans;
+    @apply m-0 bg-slate-50 font-sans text-slate-900 antialiased transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100;
+  }
+}
+
+.skills-ribbon-mask {
+  mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.skills-ribbon-left {
+  animation: ribbon-left 40s linear infinite;
+}
+
+.skills-ribbon-right {
+  animation: ribbon-right 36s linear infinite;
+}
+
+.skills-ribbon-mask:hover .skills-ribbon-track,
+.skills-ribbon-mask:focus-within .skills-ribbon-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .skills-ribbon-mask {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .skills-ribbon-track {
+    animation: none !important;
+    width: auto !important;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .skills-ribbon-clone {
+    display: none !important;
   }
 }
