@@ -39,19 +39,19 @@ const projects = [
     websiteUrl: 'https://subha-om-enterprises.vercel.app/',
   },
   {
-    id: 'taskflow',
-    image: `${base}images/taskflow.avif`,
-    title: 'TaskFlow',
-    subtitle: 'Task Management Workspace',
+    id: 'lms',
+    image: `${base}images/lms.png`,
+    title: 'Learning Management System',
+    subtitle: 'Corporate Learning Management System',
     category: 'Web App',
     description:
-      'Task management system with drag-and-drop workflows, real-time collaboration, and a responsive dashboard layout.',
+      'Corporate learning platform for managing courses, training progress, assessments, and role-based access.',
     details:
-      'TaskFlow is a task management workspace built to make organizing work straightforward. Users can manage tasks with drag-and-drop interactions and collaborate in real time, while the responsive layout keeps the experience usable across screen sizes.',
+      'A corporate Learning Management System for organizing training content and employee learning activities. The platform supports course and user management, progress tracking, assessments, and role-based access within a responsive, accessible interface.',
     highlights: [
-      'Drag-and-drop task management',
-      'Real-time collaboration',
-      'Responsive dashboard layout',
+      'Course and training management',
+      'Learning progress and assessment tracking',
+      'Role-based access control',
     ],
     websiteUrl: null,
   },
